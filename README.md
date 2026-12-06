@@ -1,20 +1,25 @@
-# Analysis Utils for Model Evaluation
+# AnalysisUtils for PyTorch Model Evaluation
 
-A plug-and-play analysis module for global data and environments storage, designed for fast integration into various evaluation frameworks.
+Record model weights once and save per-batch inputs and outputs during PyTorch evaluation.
+
+In your evaluation loop, put the tensors you want to inspect in the static and dynamic caches. Calling `save_analysis_cache()` writes the caches to separate `.pt` files and the run settings to JSON.
+
+English | [简体中文](README_CN.md)
 
 ## Installation
 
-Install the repository in the editable mode:
+Clone with submodules and install in editable mode.
 
 ```bash
 git clone --recursive https://github.com/DaizeDong/AnalysisUtils.git
 cd AnalysisUtils
+pip install numpy tqdm
 pip install -e . --no-build-isolation
 ```
 
 ## Usage
 
-incorporate the analysis module into the code:
+To use the caches in an evaluation script:
 
 - Initialize at the entry point.
 - Record information during forward.
